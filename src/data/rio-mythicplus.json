@@ -52,13 +52,13 @@
     {
       "name": "Frosteyes",
       "class": "death-knight",
-      "score": 3335,
+      "score": 3347,
       "topKeys": [
         "+16 BV",
         "+16 KR",
+        "+16 MR",
         "+16 VSA",
         "+16 AOF",
-        "+15 MR",
         "+15 DON",
         "+14 RLP",
         "+14 TOS"
@@ -84,16 +84,16 @@
     {
       "name": "Obscuríty",
       "class": "warlock",
-      "score": 3200,
+      "score": 3227,
       "topKeys": [
         "+15 AOF",
+        "+15 MR",
         "+14 KR",
         "+14 RLP",
-        "+14 MR",
+        "+14 VSA",
         "+14 DON",
         "+14 BV",
-        "+14 TOS",
-        "+13 VSA"
+        "+14 TOS"
       ],
       "realmSlug": "draenor"
     },
@@ -228,5 +228,5 @@
       ]
     }
   ],
-  "lastUpdated": "2026-11-28T17:53:18.262Z"
+  "lastUpdated": "2026-11-29T21:02:58.489Z"
 }
