@@ -84,11 +84,11 @@
     {
       "name": "Obscuríty",
       "class": "warlock",
-      "score": 3227,
+      "score": 3239,
       "topKeys": [
+        "+15 KR",
         "+15 AOF",
         "+15 MR",
-        "+14 KR",
         "+14 RLP",
         "+14 VSA",
         "+14 DON",
@@ -228,5 +228,5 @@
       ]
     }
   ],
-  "lastUpdated": "2026-11-29T21:02:58.489Z"
+  "lastUpdated": "2026-11-30T12:36:02.483Z"
 }
