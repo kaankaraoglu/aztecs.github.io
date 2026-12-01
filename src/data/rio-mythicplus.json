@@ -34,6 +34,22 @@
       "realmSlug": "alakir"
     },
     {
+      "name": "Frosteyes",
+      "class": "death-knight",
+      "score": 3411,
+      "topKeys": [
+        "+17 RLP",
+        "+16 DON",
+        "+16 BV",
+        "+16 KR",
+        "+16 MR",
+        "+16 VSA",
+        "+16 AOF",
+        "+14 TOS"
+      ],
+      "realmSlug": "xavius"
+    },
+    {
       "name": "Blackmaira",
       "class": "paladin",
       "score": 3407,
@@ -48,22 +64,6 @@
         "+14 VSA"
       ],
       "realmSlug": "alakir"
-    },
-    {
-      "name": "Frosteyes",
-      "class": "death-knight",
-      "score": 3347,
-      "topKeys": [
-        "+16 BV",
-        "+16 KR",
-        "+16 MR",
-        "+16 VSA",
-        "+16 AOF",
-        "+15 DON",
-        "+14 RLP",
-        "+14 TOS"
-      ],
-      "realmSlug": "xavius"
     },
     {
       "name": "Shaw",
@@ -84,14 +84,14 @@
     {
       "name": "Obscuríty",
       "class": "warlock",
-      "score": 3239,
+      "score": 3250,
       "topKeys": [
         "+15 KR",
         "+15 AOF",
         "+15 MR",
+        "+15 DON",
         "+14 RLP",
         "+14 VSA",
-        "+14 DON",
         "+14 BV",
         "+14 TOS"
       ],
@@ -228,5 +228,5 @@
       ]
     }
   ],
-  "lastUpdated": "2026-11-30T12:36:02.483Z"
+  "lastUpdated": "2026-12-01T03:21:44.087Z"
 }
