@@ -36,11 +36,11 @@
     {
       "name": "Frosteyes",
       "class": "death-knight",
-      "score": 3459,
+      "score": 3472,
       "topKeys": [
         "+17 TOS",
+        "+17 DON",
         "+17 RLP",
-        "+16 DON",
         "+16 BV",
         "+16 KR",
         "+16 MR",
@@ -228,5 +228,5 @@
       ]
     }
   ],
-  "lastUpdated": "2026-12-06T00:22:05.923Z"
+  "lastUpdated": "2026-12-06T23:01:42.492Z"
 }
