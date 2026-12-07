@@ -84,15 +84,15 @@
     {
       "name": "Obscuríty",
       "class": "warlock",
-      "score": 3250,
+      "score": 3270,
       "topKeys": [
+        "+15 BV",
         "+15 KR",
         "+15 AOF",
         "+15 MR",
         "+15 DON",
         "+14 RLP",
         "+14 VSA",
-        "+14 BV",
         "+14 TOS"
       ],
       "realmSlug": "draenor"
@@ -228,5 +228,5 @@
       ]
     }
   ],
-  "lastUpdated": "2026-12-06T23:01:42.492Z"
+  "lastUpdated": "2026-12-07T15:55:20.948Z"
 }
