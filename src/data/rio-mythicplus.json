@@ -82,22 +82,6 @@
       "realmSlug": "alakir"
     },
     {
-      "name": "Obscuríty",
-      "class": "warlock",
-      "score": 3285,
-      "topKeys": [
-        "+15 BV",
-        "+15 VSA",
-        "+15 KR",
-        "+15 AOF",
-        "+15 MR",
-        "+15 DON",
-        "+14 RLP",
-        "+14 TOS"
-      ],
-      "realmSlug": "draenor"
-    },
-    {
       "name": "Amorrlan",
       "class": "demon-hunter",
       "score": 3119,
@@ -158,6 +142,22 @@
         "+12 MR",
         "+12 RLP",
         "+12 BV"
+      ],
+      "realmSlug": "alakir"
+    },
+    {
+      "name": "Agro",
+      "class": "warrior",
+      "score": 3015,
+      "topKeys": [
+        "+13 VSA",
+        "+13 RLP",
+        "+13 KR",
+        "+12 AOF",
+        "+12 BV",
+        "+12 MR",
+        "+12 DON",
+        "+12 TOS"
       ],
       "realmSlug": "alakir"
     }
@@ -228,5 +228,5 @@
       ]
     }
   ],
-  "lastUpdated": "2026-12-10T05:09:03.006Z"
+  "lastUpdated": "2026-12-11T11:00:49.862Z"
 }
