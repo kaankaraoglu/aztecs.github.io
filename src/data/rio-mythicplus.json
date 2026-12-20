@@ -36,16 +36,16 @@
     {
       "name": "Frosteyes",
       "class": "death-knight",
-      "score": 3489,
+      "score": 3522,
       "topKeys": [
         "+17 BV",
         "+17 TOS",
         "+17 DON",
+        "+17 KR",
+        "+17 AOF",
         "+17 RLP",
-        "+16 KR",
         "+16 MR",
-        "+16 VSA",
-        "+16 AOF"
+        "+16 VSA"
       ],
       "realmSlug": "xavius"
     },
@@ -228,5 +228,5 @@
       ]
     }
   ],
-  "lastUpdated": "2026-12-13T23:58:54.719Z"
+  "lastUpdated": "2026-12-20T22:58:18.727Z"
 }
