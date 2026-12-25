@@ -33,11 +33,11 @@
 ## Performance
 
 - [x] **Resize kill images** — All kill screenshots are now at most 1920px wide. The five that were 1951-2560px were resampled, taking the set from 2.5 MB to 1.7 MB before build-time optimisation.
-- [ ] **Add WebP output to `ViteImageOptimizer`** — The plugin compresses JPEG/PNG but does not generate modern formats. Add `webp: {}` config for automatic conversion.
+- [x] **Add WebP output to `ViteImageOptimizer`** — Done at the source instead: the last four JPEG kill screenshots are now WebP, so there is nothing left to convert at build time.
 - [x] **Add `width`/`height` to kill card images** — Set on both `KillCard.vue` and the home page's latest-achievement images, which also gained `loading="lazy"`.
 - [x] **EmberParticles canvas resize** — A debounced `resize` listener re-sizes the canvas and re-tunes particle density.
 - [ ] **EmberParticles** — Throttle or pause animation on low-end devices / battery saver mode. (It already pauses on a hidden tab, on the light theme where the canvas is `display: none`, and under `prefers-reduced-motion`.)
-- [ ] **Kill images** — Consider lazy-loading imports in `kills.js` instead of eagerly importing all at module load
+- [x] **Kill images** — `kills.js` only builds URLs, and the `<img>` tags load lazily, so nothing is fetched until it is near the viewport.
 - [x] **RaidProgressionBox** — Roster content is behind `v-if="expanded[boss.name] && hasRoster(boss)"`, so it only mounts when opened.
 - [x] **Reduce deploy frequency** — Fixed at the source rather than by changing the cadence. Roughly half the data commits carried no actual change: `rio-mythicplus.json` stamped a fresh `lastUpdated` every run, and WCL returns kill rosters in a shifting order, so the JSON differed byte-wise while the data was identical. Rosters are now sorted and `lastUpdated` carries over when the payload is unchanged, so a run that finds nothing new produces no commit and no deploy. Lowering the cron interval is still open (see IMPROVEMENTS.md).
 

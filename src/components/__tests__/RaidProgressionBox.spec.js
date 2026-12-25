@@ -361,4 +361,13 @@ describe('RaidProgressionBox', () => {
     })
     expect(wrapper.text()).toContain('Pulls: 2 N & 4 HC & 9 MX')
   })
+
+  it('shows the refresh button only when a refresh worker is configured', () => {
+    const props = { raids: mockRaids, summary: mockSummary }
+    vi.stubEnv('VITE_REFRESH_WORKER_URL', '')
+    expect(mount(RaidProgressionBox, { props }).find('.refresh-btn').exists()).toBe(false)
+    vi.stubEnv('VITE_REFRESH_WORKER_URL', 'https://worker.test/refresh')
+    expect(mount(RaidProgressionBox, { props }).find('.refresh-btn').exists()).toBe(true)
+    vi.unstubAllEnvs()
+  })
 })
