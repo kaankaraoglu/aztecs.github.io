@@ -96,6 +96,7 @@ src/
 │   ├── useRaidRecap     # Last raid night, hidden after 14 days
 │   ├── useAnalytics     # Firebase Analytics (prod only)
 │   ├── useTheme         # Dark/light theme toggle
+│   ├── useSplashText    # Rotating header jokes
 │   ├── useScrollReveal  # Scroll-based reveal animations
 │   └── useTiltEffect    # Card tilt interaction
 ├── data/                # Static kills, upcoming raids, progression fallback, route list, fetched JSON
