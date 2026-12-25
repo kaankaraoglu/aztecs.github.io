@@ -16,6 +16,7 @@ import { fileURLToPath } from 'node:url'
 import { dirname, join } from 'node:path'
 import { loadEnv } from './load-env.js'
 import { writeFallback } from './write-fallback.js'
+import { fetchGuildRoster } from './guild-roster.js'
 import {
   GUILD_ID,
   CURRENT_ZONE_IDS,
@@ -24,7 +25,7 @@ import {
   getToken,
   graphql,
   fetchReportTable,
-  fetchPlayerDetails,
+  fetchTankNames,
 } from './wcl-api.js'
 
 loadEnv()
@@ -38,38 +39,6 @@ const LOG_PREFIX = '[wcl-stats]'
 const __dirname = dirname(fileURLToPath(import.meta.url))
 const OUTPUT_PATH = join(__dirname, '..', 'src', 'data', 'wcl-stats.json')
 
-const RIO_GUILD_URL =
-  'https://raider.io/api/v1/guilds/profile?region=eu&realm=al-akir&name=Aztecs&fields=members'
-
-/**
- * Fetches the current Aztecs guild roster from Raider.IO.
- * Returns a Set of character names that are in the guild.
- * @returns {Promise<Set<string>>}
- */
-async function fetchGuildRoster() {
-  try {
-    const res = await fetch(RIO_GUILD_URL, { signal: AbortSignal.timeout(15_000) })
-    if (!res.ok) throw new Error(`HTTP ${res.status}`)
-    const data = await res.json()
-    const members = data.members || []
-    let memberNames = members.map((m) => m.character.name)
-    if (!IS_CI && memberNames.length > LOCAL_MEMBER_LIMIT) {
-      console.log(
-        `${LOG_PREFIX} Local mode: limiting roster to ${LOCAL_MEMBER_LIMIT} of ${memberNames.length} members`,
-      )
-      memberNames = memberNames.slice(0, LOCAL_MEMBER_LIMIT)
-    }
-    const names = new Set(memberNames)
-    console.log(`${LOG_PREFIX} Fetched guild roster: ${names.size} members from Raider.IO`)
-    return names
-  } catch (err) {
-    console.warn(`${LOG_PREFIX} Failed to fetch guild roster: ${err.message}`)
-    // Return empty set — if roster fetch fails, skip guild filtering
-    // (better to show potentially non-guild members than show nothing)
-    return new Set()
-  }
-}
-
 const EMPTY_OUTPUT = {
   zone: null,
   stats: {
@@ -79,18 +48,6 @@ const EMPTY_OUTPUT = {
     bestHealer: null,
     bestHealerMplus: null,
   },
-}
-
-/**
- * Tank names across the given fights, used to exclude tanks from the death tally.
- * @param {string} token
- * @param {string} code
- * @param {number[]} fightIDs
- * @returns {Promise<Set<string>>}
- */
-async function fetchTankNames(token, code, fightIDs) {
-  const pd = await fetchPlayerDetails(token, code, fightIDs, LOG_PREFIX)
-  return new Set((pd?.tanks || []).map((t) => t.name).filter(Boolean))
 }
 
 /**
@@ -231,7 +188,7 @@ async function fetchStats(token, guildMembers) {
         // Fetch deaths and tank roster for all boss fights
         const [allDeathEntries, tankNames] = await Promise.all([
           fetchReportTable(token, code, bossFightIDs, 'Deaths', LOG_PREFIX),
-          fetchTankNames(token, code, bossFightIDs),
+          fetchTankNames(token, code, bossFightIDs, LOG_PREFIX),
         ])
 
         // Accumulate deaths across all boss attempts (guild members only, excluding tanks)
@@ -374,7 +331,9 @@ async function main() {
       return
     }
 
-    const guildMembers = await fetchGuildRoster()
+    // An empty set (roster fetch failed) skips guild filtering: better to show
+    // potentially non-guild members than nothing.
+    const guildMembers = await fetchGuildRoster(LOG_PREFIX, IS_CI ? undefined : LOCAL_MEMBER_LIMIT)
     const data = await fetchStats(token, guildMembers)
     writeFileSync(OUTPUT_PATH, JSON.stringify(data, null, 2) + '\n')
     console.log(

@@ -19,6 +19,7 @@ import {
   GUILD_ID,
   CURRENT_ZONE_IDS,
   CLASS_MAP,
+  DIFF_NAME,
   toRealmSlug,
   getToken,
   graphql,
@@ -52,7 +53,7 @@ const EMPTY_OUTPUT = {
 // Mythic Flex tier launches, alongside CURRENT_ZONE_IDS / RAID_INSTANCE_ENCOUNTERS.
 const MYTHIC_FLEX_INSTANCES = new Set(['Sporefall', 'The Tidebound Grotto'])
 // TODO @launch: if WCL assigns Mythic Flex a NEW difficulty id (not 5),
-// add it to DIFF_NAME and map it to 'mythic'.
+// add it to DIFF_NAME in wcl-api.js and map it to 'mythic'.
 
 const RAID_INSTANCE_ENCOUNTERS = {
   'The Voidspire': [
@@ -79,8 +80,6 @@ const RAID_INSTANCE_ENCOUNTERS = {
   ],
   "The Unbinding of Kith'ix": ["Kith'ix"],
 }
-
-const DIFF_NAME = { 3: 'normal', 4: 'heroic', 5: 'mythic' }
 
 function mapPlayer(p) {
   const server = p.server || "Al'Akir"

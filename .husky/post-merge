@@ -3,3 +3,5 @@
 # These files are maintained by the fetch-data.yml CI workflow — local
 # modifications are never intentional and block future checkouts/pulls.
 git checkout -- src/data/rio-mythicplus.json src/data/wcl-progression.json src/data/wcl-stats.json 2>/dev/null
+# Separate, because one path missing on an older branch fails the whole command.
+git checkout -- src/data/wcl-recap.json 2>/dev/null || true

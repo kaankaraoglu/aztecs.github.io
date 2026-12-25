@@ -49,6 +49,9 @@ const CLASS_MAP = Object.freeze({
   Warrior: 'warrior',
 })
 
+/** WCL raid difficulty ids; Raid Finder (1) is deliberately absent. */
+const DIFF_NAME = Object.freeze({ 3: 'normal', 4: 'heroic', 5: 'mythic' })
+
 /**
  * Converts a WCL realm name into the slug Blizzard's armory uses in character
  * URLs.
@@ -215,14 +218,29 @@ async function fetchPlayerDetails(token, code, fightIDs, logPrefix = '[wcl]') {
   return parsed?.data?.playerDetails || null
 }
 
+/**
+ * Tank names across the given fights, used to exclude tanks from death tallies.
+ * @param {string} token
+ * @param {string} code - report code
+ * @param {number[]} fightIDs
+ * @param {string} [logPrefix]
+ * @returns {Promise<Set<string>>}
+ */
+async function fetchTankNames(token, code, fightIDs, logPrefix = '[wcl]') {
+  const pd = await fetchPlayerDetails(token, code, fightIDs, logPrefix)
+  return new Set((pd?.tanks || []).map((t) => t.name).filter(Boolean))
+}
+
 export {
   GUILD_ID,
   CURRENT_ZONE_IDS,
   CURRENT_MPLUS_ZONE_ID,
   CLASS_MAP,
+  DIFF_NAME,
   toRealmSlug,
   getToken,
   graphql,
   fetchReportTable,
   fetchPlayerDetails,
+  fetchTankNames,
 }

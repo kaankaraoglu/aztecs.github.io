@@ -56,7 +56,7 @@ src/
 │   └── *.vue               # Layout/feature components (see list below)
 ├── composables/
 │   ├── __tests__/          # Composable unit tests
-│   └── *.js                # 7 composables (see list below)
+│   └── *.js                # 8 composables (see list below)
 ├── data/
 │   ├── __tests__/          # Data validation tests
 │   ├── site-routes.js      # Public route list: titles, descriptions, sitemap priorities
@@ -82,6 +82,9 @@ scripts/
 ├── fetch-wcl-data.js       # Raid progression from WCL → wcl-progression.json
 ├── fetch-rio-data.js       # M+ data from Raider.IO → rio-mythicplus.json
 ├── fetch-wcl-stats.js      # Raid stats from WCL → wcl-stats.json
+├── fetch-wcl-recap.js      # Last finished raid night from WCL → wcl-recap.json
+├── raid-recap.js           # Pure helpers behind the recap (night splitting, tallies)
+├── guild-roster.js         # Guild member names from Raider.IO
 ├── fetch-wcl-history.js    # One-time manual script: historical kills to stdout
 ├── postbuild.js            # 404.html, per-route index.html, sitemap.xml
 └── __tests__/              # Tests for the script helpers
@@ -123,7 +126,7 @@ The router also sets `<title>`, meta description, Open Graph tags, Twitter cards
 
 **Layout**: `HeaderView.vue`, `FooterView.vue`, `App.vue`
 
-**Home page**: `RaidProgressionBox.vue`, `MythicPlusBox.vue`, `RaidStatsBox.vue`, `KillCard.vue`
+**Home page**: `RaidProgressionBox.vue`, `MythicPlusBox.vue`, `RaidStatsBox.vue`, `RaidRecapBox.vue`, `KillCard.vue`
 
 **Utility**: `InfoBox.vue` (card container), `ImageLightbox.vue` (kill screenshot modal), `RosterList.vue`, `FadingDivider.vue`, `EmberParticles.vue` (canvas animation), `RefreshDataButton.vue` (Turnstile + worker)
 
@@ -134,6 +137,7 @@ The router also sets `<title>`, meta description, Open Graph tags, Twitter cards
 | `useProgression.js`  | Raid progression — reads `wcl-progression.json` (falls back to `progression.js`), then appends `upcoming.js` |
 | `useMythicPlus.js`   | M+ season/dungeon data from `rio-mythicplus.json`                                                            |
 | `useRaidStats.js`    | Deaths/DPS/healing records from `wcl-stats.json`                                                             |
+| `useRaidRecap.js`    | Last raid night from `wcl-recap.json`; null once it is over 14 days old                                      |
 | `useAnalytics.js`    | Firebase Analytics wrapper — lazy, silent, no-ops outside production                                         |
 | `useTheme.js`        | Dark/light theme toggle — persists to localStorage, sets `data-theme` on `<html>`                            |
 | `useScrollReveal.js` | IntersectionObserver-based scroll-triggered reveal animations                                                |
@@ -143,7 +147,7 @@ The router also sets `<title>`, meta description, Open Graph tags, Twitter cards
 
 Primary source is **Warcraft Logs**, fetched every 30 minutes by the `fetch-data.yml` GitHub Actions workflow (independent of deploy):
 
-1. **`fetch-data.yml`** runs on a 30-minute cron schedule. Executes `scripts/fetch-wcl-data.js`, `scripts/fetch-rio-data.js`, and `scripts/fetch-wcl-stats.js`. If any data JSON files changed, commits and pushes to `main`, which triggers a deploy.
+1. **`fetch-data.yml`** runs on a 30-minute cron schedule. Executes `scripts/fetch-wcl-data.js`, `scripts/fetch-rio-data.js`, `scripts/fetch-wcl-stats.js`, and `scripts/fetch-wcl-recap.js`. If any data JSON files changed, commits and pushes to `main`, which triggers a deploy.
 2. **`scripts/fetch-wcl-data.js`** authenticates with WCL OAuth2 (`WCL_CLIENT_ID`/`WCL_CLIENT_SECRET` env vars), fetches zone encounters and guild reports, writes `src/data/wcl-progression.json`. Per boss: kill status per difficulty, kill date, pull count, best %, and full kill roster with player names/classes.
 3. **`useProgression` composable** (`src/composables/useProgression.js`) reads the WCL JSON. Falls back to `src/data/progression.js` if WCL data is empty.
 
@@ -152,6 +156,10 @@ Primary source is **Warcraft Logs**, fetched every 30 minutes by the `fetch-data
 **To show an announced raid before it's on Warcraft Logs**, add it to `src/data/upcoming.js`. `useProgression` appends these raids (each may carry its own `mythicFlex` flag) to the live progression so they render alongside the current tier. Move the entry into the WCL fetch config once the raid goes live.
 
 The **RefreshDataButton** component in the progression header lets users trigger an on-demand data refresh via a Cloudflare Worker (`workers/refresh/`) that dispatches the `fetch-data.yml` GitHub Actions workflow. Requires `VITE_REFRESH_WORKER_URL` and `VITE_TURNSTILE_SITE_KEY` env vars.
+
+### Data Flow for the Raid Night Recap
+
+`scripts/fetch-wcl-recap.js` writes the last finished raid night to `src/data/wcl-recap.json`. A night counts as finished one hour after its last pull, and until then the previous night stays in the file, so a raid in progress does not redeploy the site every 30 minutes. `useRaidRecap` hides recaps older than 14 days, checked in the browser.
 
 ### Data Flow for Kill Cards
 
@@ -169,6 +177,7 @@ The **RefreshDataButton** component in the progression header lets users trigger
 | `src/data/wcl-progression.json` | Build-time fetched — full WCL raid data                               |
 | `src/data/rio-mythicplus.json`  | Build-time fetched — RIO M+ season data                               |
 | `src/data/wcl-stats.json`       | Build-time fetched — aggregated raid statistics                       |
+| `src/data/wcl-recap.json`       | Build-time fetched — last finished raid night                         |
 
 ### Cloudflare Workers
 
