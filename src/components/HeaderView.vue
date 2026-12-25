@@ -110,7 +110,7 @@
 </template>
 
 <script setup>
-import { ref, onMounted, onBeforeUnmount } from 'vue'
+import { ref } from 'vue'
 import DiscordIcon from '@/components/icons/DiscordIcon.vue'
 import {
   AlertDialog,
@@ -124,10 +124,12 @@ import {
 } from '@/components/ui/alert-dialog'
 import { Switch } from '@/components/ui/switch'
 import { useAnalytics } from '@/composables/useAnalytics'
+import { useSplashText } from '@/composables/useSplashText'
 import { useTheme } from '@/composables/useTheme'
 
 const { trackEvent } = useAnalytics()
 const { theme, setTheme } = useTheme()
+const { currentSplash, splashVisible } = useSplashText()
 
 const flashbangOpen = ref(false)
 
@@ -150,78 +152,16 @@ function confirmSwitchToLight() {
   trackEvent('theme_toggle', { state: 'light', confirmed_flashbang: true })
 }
 
-function shuffleArray(arr) {
-  const shuffled = [...arr]
-  for (let i = shuffled.length - 1; i > 0; i--) {
-    const j = Math.floor(Math.random() * (i + 1))
-    ;[shuffled[i], shuffled[j]] = [shuffled[j], shuffled[i]]
-  }
-  return shuffled
-}
-
 const menuOpen = ref(false)
 
 // A real anchor: window.open leaves the opened tab a live `window.opener`
 // handle, and a click handler cannot be middle-clicked or copied as a link.
 const DISCORD_INVITE_URL = 'https://discord.gg/GfmnD24VHa'
 
-const splashMessages = [
-  'Tip to tip',
-  'Rule #1: IGNORE Rhys',
-  'Blood Price!',
-  'DO NOT RELEASE!!!',
-  'mxk ydb',
-  'Soak the balls!',
-  'What do you mean "you people"?',
-  'Just a gentle jerk',
-  'Get sucked',
-  'Nilay NO!!!',
-  'Proud on you',
-  'Damit Delmos!',
-  "My wife is home, let's kill the bitch!",
-  'Do you have a weapon equipped?',
-  'We don\'t want "kind", we want pumpers! -Samaar',
-]
-
-const currentSplash = ref('')
-const splashVisible = ref(true)
-let splashInterval = null
-let shuffledSplashes = shuffleArray(splashMessages)
-let splashIndex = 0
-
-function rotateSplash() {
-  splashVisible.value = false
-  setTimeout(() => {
-    splashIndex++
-    if (splashIndex >= shuffledSplashes.length) {
-      const lastSplash = shuffledSplashes[shuffledSplashes.length - 1]
-      shuffledSplashes = shuffleArray(splashMessages)
-      if (shuffledSplashes[0] === lastSplash) {
-        ;[shuffledSplashes[0], shuffledSplashes[1]] = [shuffledSplashes[1], shuffledSplashes[0]]
-      }
-      splashIndex = 0
-    }
-    currentSplash.value = shuffledSplashes[splashIndex]
-    splashVisible.value = true
-  }, 500)
-}
-
 function toggleMenu() {
   menuOpen.value = !menuOpen.value
   trackEvent('menu_toggle', { state: menuOpen.value ? 'open' : 'close' })
 }
-
-onMounted(() => {
-  currentSplash.value = shuffledSplashes[0]
-  // Text that swaps itself out every three seconds is exactly what
-  // prefers-reduced-motion is for; show one message and leave it.
-  if (window.matchMedia?.('(prefers-reduced-motion: reduce)').matches) return
-  splashInterval = setInterval(rotateSplash, 3000)
-})
-
-onBeforeUnmount(() => {
-  clearInterval(splashInterval)
-})
 </script>
 
 <style scoped lang="scss">

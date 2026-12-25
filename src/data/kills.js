@@ -158,7 +158,7 @@ export const kills = [
   },
   {
     raidName: 'Glory of the Liberation of Undermine Raider',
-    imageUrl: killImage('glory_of_the_liberation_of_undermine_raider_2025_04_27.jpg'),
+    imageUrl: killImage('glory_of_the_liberation_of_undermine_raider_2025_04_27.webp'),
     date: '2025-04-27 20:21',
     attempts: 1,
     tanks: [
@@ -219,13 +219,13 @@ export const kills = [
   },
   {
     raidName: 'Yogg-Saron',
-    imageUrl: killImage('yoggsaron_2009_06_01.jpg'),
+    imageUrl: killImage('yoggsaron_2009_06_01.webp'),
     date: '2009-06-01',
   },
-  { raidName: 'Ulduar', imageUrl: killImage('ulduar_2009_04_19.jpg'), date: '2009-04-19' },
+  { raidName: 'Ulduar', imageUrl: killImage('ulduar_2009_04_19.webp'), date: '2009-04-19' },
   {
     raidName: 'Obsidian Sanctum',
-    imageUrl: killImage('obsidian_sanctum_2009_02_23.jpg'),
+    imageUrl: killImage('obsidian_sanctum_2009_02_23.webp'),
     date: '2009-02-23',
   },
 ]

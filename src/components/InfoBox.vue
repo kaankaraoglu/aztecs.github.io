@@ -25,7 +25,7 @@ const classes = computed(() => cn('info-box', !props.noHover && 'info-box--hover
 
 .info-box {
   position: relative;
-  border-radius: 20px;
+  border-radius: $radius-xl;
   border: 1px solid var(--glass-border);
   background: var(--glass-bg);
   backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-saturate));
