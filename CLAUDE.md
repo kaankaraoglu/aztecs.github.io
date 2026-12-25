@@ -234,8 +234,8 @@ PRs trigger `ci.yml`, which runs format, lint, test and build as 4 parallel jobs
 | vue                      | ^3.5.39  | Framework                             |
 | vue-router               | ^5.0.7   | Routing                               |
 | reka-ui                  | ^2.9.8   | Headless UI primitives (Shadcn-style) |
-| @vueuse/core             | ^14.2.1  | Vue utility composables               |
-| @lucide/vue              | ^1.23.0  | Icon library                          |
+| @vueuse/core             | ^15.1.0  | Vue utility composables               |
+| @lucide/vue              | ^1.96.0  | Icon library                          |
 | tailwindcss              | ^4.3.2   | Utility CSS                           |
 | firebase                 | ^12.13.0 | Analytics                             |
 | class-variance-authority | ^0.7.1   | Component variant helpers             |
