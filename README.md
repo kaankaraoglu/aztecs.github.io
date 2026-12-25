@@ -104,6 +104,7 @@ scripts/
 ├── fetch-wcl-data.js    # Fetch raid progression from WCL GraphQL API
 ├── fetch-rio-data.js    # Fetch M+ data from Raider.IO API
 ├── fetch-wcl-stats.js   # Fetch raid statistics from WCL
+├── fetch-wcl-recap.js   # Fetch the last raid night from WCL
 ├── fetch-wcl-history.js # Fetch historical WCL data
 ├── wcl-api.js           # Shared WCL OAuth + GraphQL client
 ├── write-fallback.js    # Keep the last good JSON when a fetch produces nothing

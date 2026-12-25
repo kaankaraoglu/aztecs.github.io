@@ -9,6 +9,7 @@
     <div class="content-wrapper">
       <RaidStatsBox class="reveal" />
       <FadingDivider />
+      <RaidRecapBox v-if="recap" :recap="recap" class="raid-recap reveal" />
       <div class="top-boxes">
         <InfoBox>
           <RaidProgressionBox
@@ -57,10 +58,12 @@
 import { ref } from 'vue'
 import { kills } from '@/data/kills.js'
 import { useProgression } from '@/composables/useProgression.js'
+import { useRaidRecap } from '@/composables/useRaidRecap.js'
 import { useScrollReveal } from '@/composables/useScrollReveal.js'
 import FadingDivider from '@/components/FadingDivider.vue'
 import RaidProgressionBox from '@/components/RaidProgressionBox.vue'
 import MythicPlusBox from '@/components/MythicPlusBox.vue'
+import RaidRecapBox from '@/components/RaidRecapBox.vue'
 import RaidStatsBox from '@/components/RaidStatsBox.vue'
 import ImageLightbox from '@/components/ImageLightbox.vue'
 import InfoBox from '@/components/InfoBox.vue'
@@ -69,6 +72,7 @@ const containerRef = ref(null)
 useScrollReveal(containerRef)
 
 const { raids, summary, latestReport, lastUpdated } = useProgression()
+const { recap } = useRaidRecap()
 const latestKills = kills.slice(0, 4)
 const lightboxSrc = ref('')
 </script>
@@ -122,6 +126,10 @@ const lightboxSrc = ref('')
     @include mobile {
       font-size: 1em;
     }
+  }
+
+  .raid-recap {
+    margin-bottom: $space-6;
   }
 
   .top-boxes {

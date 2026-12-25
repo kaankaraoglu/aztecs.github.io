@@ -10,6 +10,7 @@ import { basename } from 'node:path'
 const GENERATED_BY = new Map([
   ['wcl-progression.json', 'scripts/fetch-wcl-data.js'],
   ['rio-mythicplus.json', 'scripts/fetch-rio-data.js'],
+  ['wcl-recap.json', 'scripts/fetch-wcl-recap.js'],
   ['wcl-stats.json', 'scripts/fetch-wcl-stats.js'],
 ])
 
