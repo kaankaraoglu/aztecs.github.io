@@ -11,12 +11,13 @@
  * Usage: node scripts/fetch-wcl-stats.js
  */
 
-import { writeFileSync } from 'node:fs'
+import { readFileSync, writeFileSync } from 'node:fs'
 import { fileURLToPath } from 'node:url'
 import { dirname, join } from 'node:path'
 import { loadEnv } from './load-env.js'
 import { writeFallback } from './write-fallback.js'
 import { fetchGuildRoster } from './guild-roster.js'
+import { reportFingerprint } from './report-fingerprint.js'
 import {
   GUILD_ID,
   CURRENT_ZONE_IDS,
@@ -39,8 +40,15 @@ const LOG_PREFIX = '[wcl-stats]'
 const __dirname = dirname(fileURLToPath(import.meta.url))
 const OUTPUT_PATH = join(__dirname, '..', 'src', 'data', 'wcl-stats.json')
 
+/**
+ * Bump when a change to this script should recompute the records even though
+ * there are no new logs.
+ */
+const STATS_VERSION = 1
+
 const EMPTY_OUTPUT = {
   zone: null,
+  source: null,
   stats: {
     mostDeaths: null,
     highestDamageDone: null,
@@ -48,6 +56,15 @@ const EMPTY_OUTPUT = {
     bestHealer: null,
     bestHealerMplus: null,
   },
+}
+
+/** Fingerprint of the logs the committed stats were computed from, if any. */
+function readPreviousSource() {
+  try {
+    return JSON.parse(readFileSync(OUTPUT_PATH, 'utf-8')).source ?? null
+  } catch {
+    return null
+  }
 }
 
 /**
@@ -68,6 +85,7 @@ function toRecord(entry) {
 /**
  * @param {string} token
  * @param {Set<string>} guildMembers - set of guild member names for filtering
+ * @returns the stats, or null when no log changed since the committed ones
  */
 async function fetchStats(token, guildMembers) {
   const filterByGuild = guildMembers.size > 0
@@ -153,6 +171,15 @@ async function fetchStats(token, guildMembers) {
   console.log(
     `${LOG_PREFIX} Zones: ${zoneName}, ${raidReports.length} raid reports, ${mplusReports.length} M+ reports`,
   )
+
+  // Everything below costs two queries per boss fight, enough that a few full
+  // runs within an hour can exhaust WCL's hourly allowance. Only pay it for new logs.
+  // Without a guild roster the records may include guests, so leave no
+  // fingerprint and let the next run compute them again.
+  const source = filterByGuild
+    ? reportFingerprint([...raidReports, ...mplusReports], STATS_VERSION)
+    : null
+  if (source && source === readPreviousSource()) return null
 
   // ── Raid accumulators ──
   /** @type {Map<string, { type: string, total: number }>} */
@@ -310,6 +337,7 @@ async function fetchStats(token, guildMembers) {
 
   return {
     zone: zoneName,
+    source,
     stats: {
       mostDeaths,
       highestDamageDone: toRecord(highestDamageDoneEntry),
@@ -335,6 +363,10 @@ async function main() {
     // potentially non-guild members than nothing.
     const guildMembers = await fetchGuildRoster(LOG_PREFIX, IS_CI ? undefined : LOCAL_MEMBER_LIMIT)
     const data = await fetchStats(token, guildMembers)
+    if (!data) {
+      console.log(`${LOG_PREFIX} No new logs, keeping existing stats`)
+      return
+    }
     writeFileSync(OUTPUT_PATH, JSON.stringify(data, null, 2) + '\n')
     console.log(
       `${LOG_PREFIX} Wrote stats: mostDeaths=${data.stats.mostDeaths?.name ?? 'none'}, ` +

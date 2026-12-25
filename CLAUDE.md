@@ -84,6 +84,7 @@ scripts/
 ├── fetch-wcl-stats.js      # Raid stats from WCL → wcl-stats.json
 ├── fetch-wcl-recap.js      # Last finished raid night from WCL → wcl-recap.json
 ├── raid-recap.js           # Pure helpers behind the recap (night splitting, tallies)
+├── report-fingerprint.js   # Hash of a set of WCL reports, to skip unchanged stats runs
 ├── guild-roster.js         # Guild member names from Raider.IO
 ├── fetch-wcl-history.js    # One-time manual script: historical kills to stdout
 ├── postbuild.js            # 404.html, per-route index.html, sitemap.xml
@@ -156,6 +157,10 @@ Primary source is **Warcraft Logs**, fetched every 30 minutes by the `fetch-data
 **To show an announced raid before it's on Warcraft Logs**, add it to `src/data/upcoming.js`. `useProgression` appends these raids (each may carry its own `mythicFlex` flag) to the live progression so they render alongside the current tier. Move the entry into the WCL fetch config once the raid goes live.
 
 The **RefreshDataButton** component in the progression header lets users trigger an on-demand data refresh via a Cloudflare Worker (`workers/refresh/`) that dispatches the `fetch-data.yml` GitHub Actions workflow. Requires `VITE_REFRESH_WORKER_URL` and `VITE_TURNSTILE_SITE_KEY` env vars.
+
+### Data Flow for Raid Stats
+
+`scripts/fetch-wcl-stats.js` queries every boss fight in every tracked log, which is expensive against Warcraft Logs' hourly allowance. It stores a fingerprint of those logs as `source` in `wcl-stats.json` and skips the queries while the logs are unchanged. Bump `STATS_VERSION` in the script when a code change should recompute the records.
 
 ### Data Flow for the Raid Night Recap
 
