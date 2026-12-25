@@ -56,7 +56,7 @@ src/
 │   └── *.vue               # Layout/feature components (see list below)
 ├── composables/
 │   ├── __tests__/          # Composable unit tests
-│   └── *.js                # 8 composables (see list below)
+│   └── *.js                # 9 composables (see list below)
 ├── data/
 │   ├── __tests__/          # Data validation tests
 │   ├── site-routes.js      # Public route list: titles, descriptions, sitemap priorities
@@ -127,7 +127,7 @@ The router also sets `<title>`, meta description, Open Graph tags, Twitter cards
 
 **Layout**: `HeaderView.vue`, `FooterView.vue`, `App.vue`
 
-**Home page**: `RaidProgressionBox.vue`, `MythicPlusBox.vue`, `RaidStatsBox.vue`, `RaidRecapBox.vue`, `KillCard.vue`
+**Home page**: `RaidProgressionBox.vue` (with `BossRow.vue`, `DifficultyPip.vue`, `ExpandCaret.vue`), `MythicPlusBox.vue`, `RaidStatsBox.vue`, `RaidRecapBox.vue`, `KillCard.vue`
 
 **Utility**: `InfoBox.vue` (card container), `ImageLightbox.vue` (kill screenshot modal), `RosterList.vue`, `FadingDivider.vue`, `EmberParticles.vue` (canvas animation), `RefreshDataButton.vue` (Turnstile + worker)
 
@@ -140,6 +140,7 @@ The router also sets `<title>`, meta description, Open Graph tags, Twitter cards
 | `useRaidStats.js`    | Deaths/DPS/healing records from `wcl-stats.json`                                                             |
 | `useRaidRecap.js`    | Last raid night from `wcl-recap.json`; null once it is over 14 days old                                      |
 | `useAnalytics.js`    | Firebase Analytics wrapper — lazy, silent, no-ops outside production                                         |
+| `useSplashText.js`   | Rotating header splash messages                                                                              |
 | `useTheme.js`        | Dark/light theme toggle — persists to localStorage, sets `data-theme` on `<html>`                            |
 | `useScrollReveal.js` | IntersectionObserver-based scroll-triggered reveal animations                                                |
 | `useTiltEffect.js`   | 3D mouse-tilt effect (desktop only, respects `prefers-reduced-motion`)                                       |
@@ -156,7 +157,7 @@ Primary source is **Warcraft Logs**, fetched every 30 minutes by the `fetch-data
 
 **To show an announced raid before it's on Warcraft Logs**, add it to `src/data/upcoming.js`. `useProgression` appends these raids (each may carry its own `mythicFlex` flag) to the live progression so they render alongside the current tier. Move the entry into the WCL fetch config once the raid goes live.
 
-The **RefreshDataButton** component in the progression header lets users trigger an on-demand data refresh via a Cloudflare Worker (`workers/refresh/`) that dispatches the `fetch-data.yml` GitHub Actions workflow. Requires `VITE_REFRESH_WORKER_URL` and `VITE_TURNSTILE_SITE_KEY` env vars.
+The **RefreshDataButton** component in the progression header lets users trigger an on-demand data refresh via a Cloudflare Worker (`workers/refresh/`) that dispatches the `fetch-data.yml` GitHub Actions workflow. Requires `VITE_REFRESH_WORKER_URL` and `VITE_TURNSTILE_SITE_KEY` env vars; without a worker URL the button is not rendered.
 
 ### Data Flow for Raid Stats
 

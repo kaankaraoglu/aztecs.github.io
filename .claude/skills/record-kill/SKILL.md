@@ -14,8 +14,8 @@ screenshot, raid name, date, and roster by role.
 
 Save the image to `src/assets/images/kills/`. Observed filenames follow
 `snake_case_raid_name_YYYY_MM_DD.ext` — e.g. `march_on_queldanas_2026_05_10.webp`,
-`voidspire_2026_04_12.webp`, `glory_of_the_liberation_of_undermine_raider_2025_04_27.jpg`.
-Recent entries use `.webp`; a few older ones are `.jpg`. Either is fine as a source —
+`voidspire_2026_04_12.webp`, `glory_of_the_liberation_of_undermine_raider_2025_04_27.webp`.
+All entries use `.webp`. A `.jpg` works too, but comes out larger —
 `vite-plugin-image-optimizer` recompresses PNG/JPEG at 80% and WebP at 82% during the
 build, so drop a plain, unoptimized file and let the build handle it.
 
