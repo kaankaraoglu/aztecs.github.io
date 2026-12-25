@@ -74,6 +74,29 @@ function toRealmSlug(server) {
 }
 
 /**
+ * `fetch` that retries on 5xx and on 429 rate limits. Honours `Retry-After` when
+ * present, capped at MAX_RETRY_DELAY_MS. The last response is returned as is.
+ * @param {string} url
+ * @param {RequestInit} init
+ * @param {{ retries: number, label: string }} options - `label` prefixes retry logs
+ * @returns {Promise<Response>}
+ */
+async function fetchWithRetry(url, init, { retries, label }) {
+  for (let attempt = 1; ; attempt++) {
+    const res = await fetch(url, { ...init, signal: AbortSignal.timeout(REQUEST_TIMEOUT_MS) })
+    if ((res.status !== 429 && res.status < 500) || attempt >= retries) return res
+
+    const retryAfter = Number(res.headers.get('Retry-After'))
+    const delay = Math.min(
+      Number.isFinite(retryAfter) && retryAfter > 0 ? retryAfter * 1000 : 1000 * 2 ** (attempt - 1),
+      MAX_RETRY_DELAY_MS,
+    )
+    console.warn(`${label} ${res.status}, retrying in ${delay}ms (${attempt}/${retries})`)
+    await new Promise((r) => setTimeout(r, delay))
+  }
+}
+
+/**
  * Fetches an OAuth2 access token from Warcraft Logs.
  * Requires WCL_CLIENT_ID and WCL_CLIENT_SECRET env vars.
  * @param {string} logPrefix - Log prefix for identifying the calling script (e.g. '[wcl]')
@@ -88,18 +111,21 @@ async function getToken(logPrefix = '[wcl]') {
     return null
   }
 
-  const res = await fetch(TOKEN_URL, {
-    method: 'POST',
-    headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
-    // URLSearchParams percent-encodes the credentials; a secret containing
-    // '&' or '+' would otherwise corrupt the body.
-    body: new URLSearchParams({
-      grant_type: 'client_credentials',
-      client_id: clientId,
-      client_secret: clientSecret,
-    }),
-    signal: AbortSignal.timeout(REQUEST_TIMEOUT_MS),
-  })
+  const res = await fetchWithRetry(
+    TOKEN_URL,
+    {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+      // URLSearchParams percent-encodes the credentials; a secret containing
+      // '&' or '+' would otherwise corrupt the body.
+      body: new URLSearchParams({
+        grant_type: 'client_credentials',
+        client_id: clientId,
+        client_secret: clientSecret,
+      }),
+    },
+    { retries: 3, label: `${logPrefix} Token request` },
+  )
 
   if (!res.ok) {
     console.warn(`${logPrefix} Token request failed: ${res.status}`)
@@ -124,39 +150,23 @@ async function getToken(logPrefix = '[wcl]') {
  * @throws {Error} On non-retryable HTTP errors, GraphQL errors, or exhausted retries
  */
 async function graphql(token, query, { retries = 3, logPrefix = '[wcl]' } = {}) {
-  for (let attempt = 1; attempt <= retries; attempt++) {
-    const res = await fetch(API_URL, {
+  const res = await fetchWithRetry(
+    API_URL,
+    {
       method: 'POST',
       headers: {
         Authorization: `Bearer ${token}`,
         'Content-Type': 'application/json',
       },
       body: JSON.stringify({ query }),
-      signal: AbortSignal.timeout(REQUEST_TIMEOUT_MS),
-    })
+    },
+    { retries, label: `${logPrefix} GraphQL` },
+  )
 
-    if ((res.status === 429 || res.status >= 500) && attempt < retries) {
-      const retryAfter = Number(res.headers.get('Retry-After'))
-      const delay = Math.min(
-        Number.isFinite(retryAfter) && retryAfter > 0
-          ? retryAfter * 1000
-          : 1000 * 2 ** (attempt - 1),
-        MAX_RETRY_DELAY_MS,
-      )
-      console.warn(
-        `${logPrefix} GraphQL ${res.status}, retrying in ${delay}ms (${attempt}/${retries})`,
-      )
-      await new Promise((r) => setTimeout(r, delay))
-      continue
-    }
-
-    if (!res.ok) throw new Error(`GraphQL request failed: ${res.status}`)
-    const data = await res.json()
-    if (data.errors?.length) throw new Error(data.errors[0].message)
-    return data
-  }
-
-  throw new Error(`GraphQL request failed: retries exhausted after ${retries} attempts`)
+  if (!res.ok) throw new Error(`GraphQL request failed: ${res.status}`)
+  const data = await res.json()
+  if (data.errors?.length) throw new Error(data.errors[0].message)
+  return data
 }
 
 /**

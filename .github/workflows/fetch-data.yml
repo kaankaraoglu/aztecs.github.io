@@ -45,14 +45,8 @@ jobs:
         continue-on-error: true
         run: node scripts/fetch-rio-data.js
 
-      - name: Fetch raid stats
-        id: stats
-        continue-on-error: true
-        env:
-          WCL_CLIENT_ID: ${{ secrets.WCL_CLIENT_ID }}
-          WCL_CLIENT_SECRET: ${{ secrets.WCL_CLIENT_SECRET }}
-        run: node scripts/fetch-wcl-stats.js
-
+      # Before the stats: those send hundreds of requests and can leave WCL
+      # refusing whatever comes next.
       - name: Fetch raid night recap
         id: recap
         continue-on-error: true
@@ -60,6 +54,14 @@ jobs:
           WCL_CLIENT_ID: ${{ secrets.WCL_CLIENT_ID }}
           WCL_CLIENT_SECRET: ${{ secrets.WCL_CLIENT_SECRET }}
         run: node scripts/fetch-wcl-recap.js
+
+      - name: Fetch raid stats
+        id: stats
+        continue-on-error: true
+        env:
+          WCL_CLIENT_ID: ${{ secrets.WCL_CLIENT_ID }}
+          WCL_CLIENT_SECRET: ${{ secrets.WCL_CLIENT_SECRET }}
+        run: node scripts/fetch-wcl-stats.js
 
       - name: Commit and push if data changed
         run: |

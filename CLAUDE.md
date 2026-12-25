@@ -147,7 +147,7 @@ The router also sets `<title>`, meta description, Open Graph tags, Twitter cards
 
 Primary source is **Warcraft Logs**, fetched every 30 minutes by the `fetch-data.yml` GitHub Actions workflow (independent of deploy):
 
-1. **`fetch-data.yml`** runs on a 30-minute cron schedule. Executes `scripts/fetch-wcl-data.js`, `scripts/fetch-rio-data.js`, `scripts/fetch-wcl-stats.js`, and `scripts/fetch-wcl-recap.js`. If any data JSON files changed, commits and pushes to `main`, which triggers a deploy.
+1. **`fetch-data.yml`** runs on a 30-minute cron schedule. Executes `scripts/fetch-wcl-data.js`, `scripts/fetch-rio-data.js`, `scripts/fetch-wcl-recap.js`, and `scripts/fetch-wcl-stats.js`. If any data JSON files changed, commits and pushes to `main`, which triggers a deploy.
 2. **`scripts/fetch-wcl-data.js`** authenticates with WCL OAuth2 (`WCL_CLIENT_ID`/`WCL_CLIENT_SECRET` env vars), fetches zone encounters and guild reports, writes `src/data/wcl-progression.json`. Per boss: kill status per difficulty, kill date, pull count, best %, and full kill roster with player names/classes.
 3. **`useProgression` composable** (`src/composables/useProgression.js`) reads the WCL JSON. Falls back to `src/data/progression.js` if WCL data is empty.
 
