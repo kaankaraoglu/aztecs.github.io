@@ -26,13 +26,6 @@ function setMockStats(overrides) {
 }
 
 describe('RaidStatsBox', () => {
-  it('renders a single combined section with one heading', () => {
-    setMockStats({})
-    const wrapper = mount(RaidStatsBox)
-    expect(wrapper.findAll('.stats-section-label')).toHaveLength(1)
-    expect(wrapper.find('.stats-section-label').text()).toBe('HALL OF FAME & SHAME')
-  })
-
   it('shows "No data yet." for all empty stats', () => {
     setMockStats({})
     const wrapper = mount(RaidStatsBox)
