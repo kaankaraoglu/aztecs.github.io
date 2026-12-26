@@ -18,11 +18,9 @@ $surface-0: var(--t-surface-0);
 $surface-1: var(--t-surface-1);
 $surface-2: var(--t-surface-2);
 $surface-3: var(--t-surface-3);
-$surface-accent-hover: var(--t-surface-accent-hover);
 
 // ── Border Colors ──
 $color-border: var(--t-border);
-$color-border-hover: var(--t-border-hover);
 $color-border-accent: var(--t-border-accent);
 
 // ── Text Colors ──
@@ -37,7 +35,6 @@ $duration-slow: 400ms;
 
 $ease-default: ease;
 $ease-out: cubic-bezier(0.16, 1, 0.3, 1);
-$ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
 
 // ── Border Radius ──
 $radius-sm: 4px;

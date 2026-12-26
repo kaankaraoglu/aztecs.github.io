@@ -8,12 +8,7 @@
 */
 
 $color-red: #f54545;
-$color-orange: #fe691e;
 $color-yellow: var(--t-yellow);
-$color-light-orange: #ffa203;
-$color-light-yellow: #f5bd25;
-
-$text-color: var(--t-text-primary);
 
 /*
   END OF COLOR PALLETTE
@@ -21,7 +16,6 @@ $text-color: var(--t-text-primary);
 
 $accent-color: var(--t-accent);
 $accent-color-hover: var(--t-accent-hover);
-$background-color: var(--t-background);
 
 .accent-color {
   color: $accent-color;

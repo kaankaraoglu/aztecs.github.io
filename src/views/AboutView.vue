@@ -7,7 +7,7 @@
     </p>
 
     <div class="about-cards">
-      <div class="about-card reveal">
+      <InfoBox class="about-card reveal">
         <h2 class="info-box-heading">Our History</h2>
         <p>
           We formed on the <b>9th of September, 2005</b>, making us one of the few remaining launch
@@ -20,9 +20,9 @@
           way, as the server merged with Xavius, Skullcrusher, and recently Burning Legion. By this
           stage, blood is thicker than water ;)
         </p>
-      </div>
+      </InfoBox>
 
-      <div class="about-card reveal">
+      <InfoBox class="about-card reveal">
         <h2 class="info-box-heading">What We Do</h2>
         <p>
           Our raiding history is long and proud since Vanilla. Nowadays, we're more chilled — our
@@ -34,13 +34,14 @@
           Mythic+ dungeons of any level!), and want to make the most of your WoW time — feel free to
           join us! We know people's time is precious, so we want to make the most of it :)
         </p>
-      </div>
+      </InfoBox>
     </div>
   </div>
 </template>
 
 <script setup>
 import { ref } from 'vue'
+import InfoBox from '@/components/InfoBox.vue'
 import { useScrollReveal } from '@/composables/useScrollReveal.js'
 
 const containerRef = ref(null)
@@ -90,25 +91,10 @@ useScrollReveal(containerRef)
   }
 }
 
-.about-card {
-  border: 1px solid var(--glass-border);
-  border-radius: $radius-xl;
+// Nested so it outranks InfoBox's own padding whatever order the styles load in.
+.about-cards .about-card {
   padding: $space-6 $space-8;
-  background: var(--glass-bg);
-  backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-saturate));
-  -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-saturate));
-  box-shadow: var(--glass-shadow);
   line-height: 1.6;
-  transition:
-    background $duration-normal $ease-default,
-    border-color $duration-normal $ease-default,
-    transform $duration-normal $ease-default;
-
-  &:hover {
-    background: var(--glass-bg-strong);
-    border-color: var(--glass-border-strong);
-    transform: translateY(-1px);
-  }
 
   @include mobile {
     padding: $space-4 $space-6;

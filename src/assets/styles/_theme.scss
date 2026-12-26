@@ -16,7 +16,6 @@
   --t-surface-1: #161616;
   --t-surface-2: #1c1c1c;
   --t-surface-3: #222;
-  --t-surface-accent-hover: rgba(255, 138, 5, 0.05);
 
   /* Text */
   --t-text-primary: #ffffff;
@@ -30,22 +29,10 @@
   --t-yellow: #ff8a05;
   --t-yellow-rgb: 255, 138, 5;
   --t-text-primary-rgb: 255, 255, 255;
-  --t-text-inverse-rgb: 0, 0, 0;
 
   /* Borders */
   --t-border: rgba(255, 255, 255, 0.08);
-  --t-border-hover: rgba(255, 255, 255, 0.15);
   --t-border-accent: rgba(255, 162, 3, 0.3);
-
-  /* Component-level */
-  --t-overlay-strong: rgba(0, 0, 0, 0.7);
-  --t-overlay-soft: rgba(0, 0, 0, 0.3);
-  --t-shadow-card: rgba(0, 0, 0, 0.2);
-  --t-shadow-card-hover: rgba(0, 0, 0, 0.4);
-
-  /* Global link/hover glow */
-  --t-accent-glow: rgba(255, 162, 3, 0.3);
-  --t-accent-glow-strong: rgba(255, 162, 3, 0.6);
 
   /* Status feedback. Item-quality colours are deliberately un-themed, so UI
      status must not borrow them — #1eff00 on the light background is invisible. */
@@ -87,7 +74,6 @@
   --t-surface-1: #f4f4f5; /* zinc-100 */
   --t-surface-2: #ededef;
   --t-surface-3: #dcdce0;
-  --t-surface-accent-hover: rgba(0, 0, 0, 0.04);
 
   /* Match ui.shadcn.com: body copy is zinc-700 (softer than true black),
      headings / strong text use --t-accent (zinc-950), and descriptions
@@ -103,20 +89,9 @@
   --t-accent-rgb: 9, 9, 11;
   --t-yellow: #09090b;
   --t-yellow-rgb: 9, 9, 11;
-  --t-text-inverse-rgb: 255, 255, 255;
 
   --t-border: rgba(9, 9, 11, 0.12);
-  --t-border-hover: rgba(9, 9, 11, 0.25);
   --t-border-accent: rgba(9, 9, 11, 0.4);
-
-  --t-overlay-strong: rgba(255, 255, 255, 0.85);
-  --t-overlay-soft: rgba(255, 255, 255, 0.6);
-  --t-shadow-card: rgba(9, 9, 11, 0.06);
-  --t-shadow-card-hover: rgba(9, 9, 11, 0.12);
-
-  /* Neutral glow — very subtle in light mode */
-  --t-accent-glow: rgba(9, 9, 11, 0.08);
-  --t-accent-glow-strong: rgba(9, 9, 11, 0.2);
 
   /* Darker pair so status text stays readable on the near-white surface. */
   --t-status-success: #047857;
