@@ -1,4 +1,8 @@
 #!/usr/bin/env sh
+# The `git checkout -- <file>` calls below fire this hook again. Git passes 0 as
+# the third argument for a file checkout, so stop there instead of looping.
+[ "$3" = "0" ] && exit 0
+
 # Discard local changes to auto-fetched data files after branch switches.
 # These files are maintained by the fetch-data.yml CI workflow — local
 # modifications are never intentional and block future checkouts/pulls.
