@@ -29,6 +29,7 @@ const stubs = [
       },
     },
   ],
+  ['wcl-recap.json', { recap: null }],
   ['rio-mythicplus.json', { season: '', topRunners: [], dungeonBests: [] }],
 ]
 

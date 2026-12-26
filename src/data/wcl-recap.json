@@ -1,0 +1,71 @@
+{
+  "recap": {
+    "startedAt": "2026-11-04T18:59:50.366Z",
+    "durationMinutes": 118,
+    "report": "https://www.warcraftlogs.com/reports/F8qXzHZPvJNgxn2Q",
+    "pulls": 15,
+    "bosses": [
+      {
+        "name": "Kith'ix",
+        "difficulty": "heroic",
+        "killed": true,
+        "pulls": 2,
+        "bestPercent": null
+      },
+      {
+        "name": "Nek'zali the Soulcoiler",
+        "difficulty": "heroic",
+        "killed": true,
+        "pulls": 1,
+        "bestPercent": null
+      },
+      {
+        "name": "The Coiled Altar",
+        "difficulty": "heroic",
+        "killed": true,
+        "pulls": 2,
+        "bestPercent": null
+      },
+      {
+        "name": "Ula'tek",
+        "difficulty": "heroic",
+        "killed": true,
+        "pulls": 6,
+        "bestPercent": null
+      },
+      {
+        "name": "Entombed Sentinels",
+        "difficulty": "heroic",
+        "killed": true,
+        "pulls": 1,
+        "bestPercent": null
+      },
+      {
+        "name": "Vashnik the Malignant",
+        "difficulty": "heroic",
+        "killed": true,
+        "pulls": 1,
+        "bestPercent": null
+      },
+      {
+        "name": "The Lost Explorers",
+        "difficulty": "heroic",
+        "killed": true,
+        "pulls": 1,
+        "bestPercent": null
+      },
+      {
+        "name": "Sszorak",
+        "difficulty": "heroic",
+        "killed": true,
+        "pulls": 1,
+        "bestPercent": null
+      }
+    ],
+    "mostDeaths": {
+      "name": "Immawarr",
+      "class": "warrior",
+      "count": 13
+    }
+  }
+}

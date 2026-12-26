@@ -2,6 +2,22 @@
   "season": "season-mn-2",
   "topRunners": [
     {
+      "name": "Zultharek",
+      "class": "shaman",
+      "score": 3637,
+      "topKeys": [
+        "+18 AOF",
+        "+18 DON",
+        "+18 VSA",
+        "+18 TOS",
+        "+18 MR",
+        "+18 KR",
+        "+18 RLP",
+        "+17 BV"
+      ],
+      "realmSlug": "alakir"
+    },
+    {
       "name": "Aerioth",
       "class": "priest",
       "score": 3606,
@@ -18,151 +34,143 @@
       "realmSlug": "alakir"
     },
     {
-      "name": "Zultharek",
-      "class": "shaman",
-      "score": 3201,
+      "name": "Frosteyes",
+      "class": "death-knight",
+      "score": 3522,
       "topKeys": [
-        "+15 VSA",
-        "+15 MR",
+        "+17 BV",
+        "+17 TOS",
+        "+17 DON",
+        "+17 KR",
+        "+17 AOF",
+        "+17 RLP",
+        "+16 MR",
+        "+16 VSA"
+      ],
+      "realmSlug": "xavius"
+    },
+    {
+      "name": "Blackmaira",
+      "class": "paladin",
+      "score": 3407,
+      "topKeys": [
+        "+17 KR",
+        "+16 MR",
+        "+16 TOS",
+        "+16 RLP",
+        "+16 BV",
+        "+16 AOF",
         "+15 DON",
-        "+15 KR",
-        "+14 AOF",
-        "+14 RLP",
-        "+12 TOS",
-        "+12 BV"
+        "+14 VSA"
       ],
       "realmSlug": "alakir"
     },
     {
       "name": "Shaw",
       "class": "rogue",
-      "score": 3124,
+      "score": 3307,
       "topKeys": [
-        "+15 VSA",
-        "+15 MR",
+        "+18 RLP",
+        "+17 MR",
+        "+16 BV",
+        "+16 VSA",
         "+15 KR",
         "+14 TOS",
-        "+12 RLP",
         "+12 AOF",
-        "+12 DON",
-        "+12 BV"
-      ],
-      "realmSlug": "alakir"
-    },
-    {
-      "name": "Blackmaira",
-      "class": "paladin",
-      "score": 3053,
-      "topKeys": [
-        "+14 AOF",
-        "+14 RLP",
-        "+14 VSA",
-        "+13 DON",
-        "+13 BV",
-        "+12 MR",
-        "+11 KR",
-        "+11 TOS"
-      ],
-      "realmSlug": "alakir"
-    },
-    {
-      "name": "Valorite",
-      "class": "death-knight",
-      "score": 3010,
-      "topKeys": [
-        "+13 TOS",
-        "+13 VSA",
-        "+12 MR",
-        "+12 KR",
-        "+12 RLP",
-        "+12 AOF",
-        "+12 BV",
         "+12 DON"
-      ],
-      "realmSlug": "alakir"
-    },
-    {
-      "name": "Phruity",
-      "class": "druid",
-      "score": 2993,
-      "topKeys": [
-        "+13 TOS",
-        "+12 MR",
-        "+12 RLP",
-        "+12 VSA",
-        "+12 DON",
-        "+12 AOF",
-        "+12 KR",
-        "+12 BV"
-      ],
-      "realmSlug": "alakir"
-    },
-    {
-      "name": "Sotray",
-      "class": "priest",
-      "score": 2985,
-      "topKeys": [
-        "+12 DON",
-        "+12 MR",
-        "+12 RLP",
-        "+12 AOF",
-        "+12 TOS",
-        "+12 KR",
-        "+12 VSA",
-        "+11 BV"
-      ],
-      "realmSlug": "burning-legion"
-    },
-    {
-      "name": "Agro",
-      "class": "warrior",
-      "score": 2898,
-      "topKeys": [
-        "+12 VSA",
-        "+12 BV",
-        "+12 MR",
-        "+12 DON",
-        "+12 AOF",
-        "+12 TOS",
-        "+11 KR",
-        "+10 RLP"
       ],
       "realmSlug": "alakir"
     },
     {
       "name": "Amorrlan",
       "class": "demon-hunter",
-      "score": 2889,
+      "score": 3119,
       "topKeys": [
+        "+16 AOF",
+        "+15 KR",
+        "+14 RLP",
+        "+14 TOS",
         "+13 BV",
-        "+13 AOF",
         "+12 MR",
-        "+12 TOS",
-        "+12 RLP",
-        "+10 DON",
-        "+10 KR",
+        "+12 DON",
         "+10 VSA"
       ],
       "realmSlug": "alakir"
     },
     {
-      "name": "Daruni",
-      "class": "druid",
-      "score": 2838,
+      "name": "Valorite",
+      "class": "death-knight",
+      "score": 3082,
       "topKeys": [
-        "+12 VSA",
+        "+13 AOF",
+        "+13 DON",
+        "+13 KR",
+        "+13 VSA",
+        "+13 RLP",
+        "+13 TOS",
         "+12 MR",
-        "+12 TOS",
-        "+12 KR",
+        "+12 BV"
+      ],
+      "realmSlug": "alakir"
+    },
+    {
+      "name": "Chaos",
+      "class": "warlock",
+      "score": 3067,
+      "topKeys": [
+        "+14 KR",
+        "+14 AOF",
+        "+13 RLP",
+        "+13 VSA",
+        "+12 DON",
+        "+12 MR",
+        "+12 BV",
+        "+12 TOS"
+      ],
+      "realmSlug": "skullcrusher"
+    },
+    {
+      "name": "Phruity",
+      "class": "druid",
+      "score": 3067,
+      "topKeys": [
+        "+13 AOF",
+        "+13 DON",
+        "+13 KR",
+        "+13 VSA",
+        "+13 TOS",
+        "+12 MR",
         "+12 RLP",
-        "+10 AOF",
-        "+10 BV",
-        "+10 DON"
+        "+12 BV"
+      ],
+      "realmSlug": "alakir"
+    },
+    {
+      "name": "Agro",
+      "class": "warrior",
+      "score": 3015,
+      "topKeys": [
+        "+13 VSA",
+        "+13 RLP",
+        "+13 KR",
+        "+12 AOF",
+        "+12 BV",
+        "+12 MR",
+        "+12 DON",
+        "+12 TOS"
       ],
       "realmSlug": "alakir"
     }
   ],
   "dungeonBests": [
+    {
+      "dungeon": "Altar of Fangs",
+      "level": 18,
+      "timed": true,
+      "team": [
+        "Zultharek"
+      ]
+    },
     {
       "dungeon": "Den of Nalorakk",
       "level": 18,
@@ -192,23 +200,23 @@
       "level": 18,
       "timed": true,
       "team": [
-        "Aerioth"
-      ]
-    },
-    {
-      "dungeon": "Altar of Fangs",
-      "level": 17,
-      "timed": true,
-      "team": [
-        "Aerioth"
+        "Shaw"
       ]
     },
     {
       "dungeon": "Temple of Sethraliss",
-      "level": 17,
+      "level": 18,
       "timed": true,
       "team": [
-        "Aerioth"
+        "Zultharek"
+      ]
+    },
+    {
+      "dungeon": "Voidscar Arena",
+      "level": 18,
+      "timed": true,
+      "team": [
+        "Zultharek"
       ]
     },
     {
@@ -216,17 +224,9 @@
       "level": 17,
       "timed": true,
       "team": [
-        "Aerioth"
-      ]
-    },
-    {
-      "dungeon": "Voidscar Arena",
-      "level": 17,
-      "timed": true,
-      "team": [
-        "Aerioth"
+        "Frosteyes"
       ]
     }
   ],
-  "lastUpdated": "2026-10-01T13:38:38.530Z"
+  "lastUpdated": "2026-12-20T22:58:18.727Z"
 }

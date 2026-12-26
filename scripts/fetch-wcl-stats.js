@@ -11,11 +11,13 @@
  * Usage: node scripts/fetch-wcl-stats.js
  */
 
-import { writeFileSync } from 'node:fs'
+import { readFileSync, writeFileSync } from 'node:fs'
 import { fileURLToPath } from 'node:url'
 import { dirname, join } from 'node:path'
 import { loadEnv } from './load-env.js'
 import { writeFallback } from './write-fallback.js'
+import { fetchGuildRoster } from './guild-roster.js'
+import { reportFingerprint } from './report-fingerprint.js'
 import {
   GUILD_ID,
   CURRENT_ZONE_IDS,
@@ -24,7 +26,7 @@ import {
   getToken,
   graphql,
   fetchReportTable,
-  fetchPlayerDetails,
+  fetchTankNames,
 } from './wcl-api.js'
 
 loadEnv()
@@ -38,40 +40,15 @@ const LOG_PREFIX = '[wcl-stats]'
 const __dirname = dirname(fileURLToPath(import.meta.url))
 const OUTPUT_PATH = join(__dirname, '..', 'src', 'data', 'wcl-stats.json')
 
-const RIO_GUILD_URL =
-  'https://raider.io/api/v1/guilds/profile?region=eu&realm=al-akir&name=Aztecs&fields=members'
-
 /**
- * Fetches the current Aztecs guild roster from Raider.IO.
- * Returns a Set of character names that are in the guild.
- * @returns {Promise<Set<string>>}
+ * Bump when a change to this script should recompute the records even though
+ * there are no new logs.
  */
-async function fetchGuildRoster() {
-  try {
-    const res = await fetch(RIO_GUILD_URL, { signal: AbortSignal.timeout(15_000) })
-    if (!res.ok) throw new Error(`HTTP ${res.status}`)
-    const data = await res.json()
-    const members = data.members || []
-    let memberNames = members.map((m) => m.character.name)
-    if (!IS_CI && memberNames.length > LOCAL_MEMBER_LIMIT) {
-      console.log(
-        `${LOG_PREFIX} Local mode: limiting roster to ${LOCAL_MEMBER_LIMIT} of ${memberNames.length} members`,
-      )
-      memberNames = memberNames.slice(0, LOCAL_MEMBER_LIMIT)
-    }
-    const names = new Set(memberNames)
-    console.log(`${LOG_PREFIX} Fetched guild roster: ${names.size} members from Raider.IO`)
-    return names
-  } catch (err) {
-    console.warn(`${LOG_PREFIX} Failed to fetch guild roster: ${err.message}`)
-    // Return empty set — if roster fetch fails, skip guild filtering
-    // (better to show potentially non-guild members than show nothing)
-    return new Set()
-  }
-}
+const STATS_VERSION = 1
 
 const EMPTY_OUTPUT = {
   zone: null,
+  source: null,
   stats: {
     mostDeaths: null,
     highestDamageDone: null,
@@ -81,16 +58,13 @@ const EMPTY_OUTPUT = {
   },
 }
 
-/**
- * Tank names across the given fights, used to exclude tanks from the death tally.
- * @param {string} token
- * @param {string} code
- * @param {number[]} fightIDs
- * @returns {Promise<Set<string>>}
- */
-async function fetchTankNames(token, code, fightIDs) {
-  const pd = await fetchPlayerDetails(token, code, fightIDs, LOG_PREFIX)
-  return new Set((pd?.tanks || []).map((t) => t.name).filter(Boolean))
+/** Fingerprint of the logs the committed stats were computed from, if any. */
+function readPreviousSource() {
+  try {
+    return JSON.parse(readFileSync(OUTPUT_PATH, 'utf-8')).source ?? null
+  } catch {
+    return null
+  }
 }
 
 /**
@@ -111,6 +85,7 @@ function toRecord(entry) {
 /**
  * @param {string} token
  * @param {Set<string>} guildMembers - set of guild member names for filtering
+ * @returns the stats, or null when no log changed since the committed ones
  */
 async function fetchStats(token, guildMembers) {
   const filterByGuild = guildMembers.size > 0
@@ -197,6 +172,15 @@ async function fetchStats(token, guildMembers) {
     `${LOG_PREFIX} Zones: ${zoneName}, ${raidReports.length} raid reports, ${mplusReports.length} M+ reports`,
   )
 
+  // Everything below costs two queries per boss fight, enough that a few full
+  // runs within an hour can exhaust WCL's hourly allowance. Only pay it for new logs.
+  // Without a guild roster the records may include guests, so leave no
+  // fingerprint and let the next run compute them again.
+  const source = filterByGuild
+    ? reportFingerprint([...raidReports, ...mplusReports], STATS_VERSION)
+    : null
+  if (source && source === readPreviousSource()) return null
+
   // ── Raid accumulators ──
   /** @type {Map<string, { type: string, total: number }>} */
   const deathsByName = new Map()
@@ -231,7 +215,7 @@ async function fetchStats(token, guildMembers) {
         // Fetch deaths and tank roster for all boss fights
         const [allDeathEntries, tankNames] = await Promise.all([
           fetchReportTable(token, code, bossFightIDs, 'Deaths', LOG_PREFIX),
-          fetchTankNames(token, code, bossFightIDs),
+          fetchTankNames(token, code, bossFightIDs, LOG_PREFIX),
         ])
 
         // Accumulate deaths across all boss attempts (guild members only, excluding tanks)
@@ -353,6 +337,7 @@ async function fetchStats(token, guildMembers) {
 
   return {
     zone: zoneName,
+    source,
     stats: {
       mostDeaths,
       highestDamageDone: toRecord(highestDamageDoneEntry),
@@ -374,8 +359,14 @@ async function main() {
       return
     }
 
-    const guildMembers = await fetchGuildRoster()
+    // An empty set (roster fetch failed) skips guild filtering: better to show
+    // potentially non-guild members than nothing.
+    const guildMembers = await fetchGuildRoster(LOG_PREFIX, IS_CI ? undefined : LOCAL_MEMBER_LIMIT)
     const data = await fetchStats(token, guildMembers)
+    if (!data) {
+      console.log(`${LOG_PREFIX} No new logs, keeping existing stats`)
+      return
+    }
     writeFileSync(OUTPUT_PATH, JSON.stringify(data, null, 2) + '\n')
     console.log(
       `${LOG_PREFIX} Wrote stats: mostDeaths=${data.stats.mostDeaths?.name ?? 'none'}, ` +
