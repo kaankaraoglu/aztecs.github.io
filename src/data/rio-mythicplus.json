@@ -146,20 +146,20 @@
       "realmSlug": "alakir"
     },
     {
-      "name": "Agro",
-      "class": "warrior",
-      "score": 3015,
+      "name": "Uncreation",
+      "class": "druid",
+      "score": 3041,
       "topKeys": [
-        "+13 VSA",
-        "+13 RLP",
-        "+13 KR",
+        "+14 BV",
+        "+13 TOS",
         "+12 AOF",
-        "+12 BV",
         "+12 MR",
         "+12 DON",
-        "+12 TOS"
+        "+12 RLP",
+        "+12 KR",
+        "+12 VSA"
       ],
-      "realmSlug": "alakir"
+      "realmSlug": "draenor"
     }
   ],
   "dungeonBests": [
@@ -228,5 +228,5 @@
       ]
     }
   ],
-  "lastUpdated": "2026-12-27T22:43:52.423Z"
+  "lastUpdated": "2026-12-31T16:41:17.498Z"
 }
