@@ -98,6 +98,22 @@
       "realmSlug": "alakir"
     },
     {
+      "name": "Uncreation",
+      "class": "druid",
+      "score": 3097,
+      "topKeys": [
+        "+14 KR",
+        "+14 BV",
+        "+13 DON",
+        "+13 TOS",
+        "+12 VSA",
+        "+12 AOF",
+        "+12 MR",
+        "+12 RLP"
+      ],
+      "realmSlug": "draenor"
+    },
+    {
       "name": "Valorite",
       "class": "death-knight",
       "score": 3082,
@@ -144,22 +160,6 @@
         "+12 BV"
       ],
       "realmSlug": "alakir"
-    },
-    {
-      "name": "Uncreation",
-      "class": "druid",
-      "score": 3059,
-      "topKeys": [
-        "+14 BV",
-        "+13 TOS",
-        "+12 KR",
-        "+12 VSA",
-        "+12 AOF",
-        "+12 MR",
-        "+12 DON",
-        "+12 RLP"
-      ],
-      "realmSlug": "draenor"
     }
   ],
   "dungeonBests": [
@@ -228,5 +228,5 @@
       ]
     }
   ],
-  "lastUpdated": "2027-01-02T06:58:50.111Z"
+  "lastUpdated": "2027-01-02T14:15:24.320Z"
 }
