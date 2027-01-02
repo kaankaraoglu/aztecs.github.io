@@ -148,16 +148,16 @@
     {
       "name": "Uncreation",
       "class": "druid",
-      "score": 3052,
+      "score": 3059,
       "topKeys": [
         "+14 BV",
         "+13 TOS",
+        "+12 KR",
         "+12 VSA",
         "+12 AOF",
         "+12 MR",
         "+12 DON",
-        "+12 RLP",
-        "+12 KR"
+        "+12 RLP"
       ],
       "realmSlug": "draenor"
     }
@@ -228,5 +228,5 @@
       ]
     }
   ],
-  "lastUpdated": "2027-01-01T18:44:22.217Z"
+  "lastUpdated": "2027-01-02T06:58:50.111Z"
 }
